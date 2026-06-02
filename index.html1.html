@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WM Center — Pre-Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Fraunces:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1F4E; --blue:#1A3A6B; --accent:#2558C9;
+  --orange:#F97316; --white:#FFFFFF;
+  --offwhite:#F5F7FF; --muted:#6278A0; --text:#0D1F4E;
+  --light:#EEF3FF; --border:rgba(26,58,107,0.13);
+  --green:#059669; --bggreen:#D1FAE5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--text);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(255,255,255,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo img{width:34px;height:34px;border-radius:8px;object-fit:cover;}
+.nav-brand{font-weight:700;font-size:14px;color:var(--navy);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--orange);}
+.nav-badge{background:var(--orange);color:#fff;padding:5px 14px;border-radius:100px;font-size:12px;font-weight:700;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 48px 80px;background:var(--navy);position:relative;overflow:hidden;}
+.hero-bg-circle{position:absolute;border-radius:50%;pointer-events:none;}
+.hero-left{flex:1;position:relative;z-index:2;}
+.hero-right{flex:1;display:flex;justify-content:flex-end;position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.3);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FB923C;margin-bottom:22px;}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(40px,5.5vw,70px);font-weight:700;color:#fff;line-height:1.05;margin-bottom:18px;}
+.hero h1 em{font-style:italic;color:var(--orange);}
+.hero p{font-size:16px;color:rgba(255,255,255,0.52);max-width:440px;line-height:1.75;margin-bottom:36px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-orange{background:var(--orange);color:#fff;padding:13px 26px;border-radius:100px;font-weight:700;font-size:13px;text-decoration:none;transition:all .2s;box-shadow:0 8px 24px rgba(249,115,22,.32);display:inline-block;}
+.btn-orange:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(249,115,22,.42);}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.22);color:#fff;padding:13px 26px;border-radius:100px;font-weight:500;font-size:13px;text-decoration:none;transition:all .2s;display:inline-block;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05);}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px;width:340px;backdrop-filter:blur(8px);}
+.hero-card-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+.hero-step{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.hero-step:last-child{margin-bottom:0;}
+.hero-step-num{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.hero-step-text{font-size:13px;color:rgba(255,255,255,.75);font-weight:500;}
+
+/* SECTIONS */
+section{padding:88px 48px;}
+.container{max-width:1060px;margin:0 auto;}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(26px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:12px;color:var(--navy);}
+.sec-sub{font-size:15px;color:var(--muted);max-width:480px;line-height:1.7;}
+
+/* PREPARATION */
+.prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px;}
+.prep-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:flex-start;transition:all .25s;}
+.prep-card:hover{border-color:rgba(249,115,22,.3);box-shadow:0 6px 20px rgba(249,115,22,.07);}
+.prep-num{min-width:34px;height:34px;border-radius:50%;background:rgba(249,115,22,.1);border:1.5px solid rgba(249,115,22,.25);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--orange);flex-shrink:0;}
+.prep-content strong{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.prep-content span{font-size:12px;color:var(--muted);line-height:1.55;}
+
+/* TALENTA */
+.talenta-card{background:var(--navy);border-radius:20px;padding:36px 40px;display:flex;align-items:center;gap:32px;margin-top:40px;max-width:720px;}
+.talenta-icon{width:60px;height:60px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;}
+.talenta-text h3{font-family:'Fraunces',serif;font-size:20px;color:#fff;margin-bottom:6px;}
+.talenta-text p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:16px;}
+.talenta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;padding:10px 22px;border-radius:100px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
+.talenta-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(249,115,22,.35);}
+
+/* FORM DATA */
+.form-blocks{display:grid;grid-template-columns:1fr;gap:18px;margin-top:40px;max-width:520px;}
+.form-block{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px;transition:all .25s;}
+.form-block:hover{border-color:rgba(249,115,22,.2);box-shadow:0 6px 20px rgba(249,115,22,.06);}
+.form-block-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+.form-block h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.form-block p{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:20px;}
+.form-block-fields{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.form-block-field{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.form-block-field::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+.form-block-link{display:block;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;}
+.link-navy{background:var(--navy);color:#fff;}
+.link-navy:hover{background:var(--blue);}
+.link-orange{background:var(--orange);color:#fff;box-shadow:0 6px 18px rgba(249,115,22,.25);}
+.link-orange:hover{box-shadow:0 10px 26px rgba(249,115,22,.35);transform:translateY(-1px);}
+.form-note-box{background:var(--offwhite);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6;}
+.form-note-box strong{color:var(--orange);}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+footer{padding:36px 48px;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:12px;}
+footer strong{color:var(--orange);}
+
+@media(max-width:768px){
+  nav{padding:14px 18px;}
+  .nav-links{display:none;}
+  .hero{flex-direction:column;padding:100px 20px 60px;}
+  .hero-right{display:none;}
+  section{padding:64px 20px;}
+  .prep-grid{grid-template-columns:1fr;}
+  .form-blocks{grid-template-columns:1fr;}
+  .talenta-card{flex-direction:column;padding:24px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">
+    <img src="data:image/jpeg;base64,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" alt="WM Center Logo">
+    <span class="nav-brand">WM Center</span>
+  </a>
+  <div class="nav-links">
+    <a href="#preparation">Preparation</a>
+    <a href="#talenta">Talenta Access</a>
+    <a href="#datakaryawan">Employee Data</a>
+  </div>
+  <a href="#datakaryawan" class="nav-badge">Fill Your Data →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle" style="width:700px;height:700px;background:rgba(37,88,201,.1);top:-200px;right:-200px;"></div>
+  <div class="hero-bg-circle" style="width:350px;height:350px;background:rgba(249,115,22,.07);bottom:-80px;left:-80px;"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag"><span></span> Pre-Onboarding</div>
+    <h1>Welcome to<br><em>WM Center!</em> 🎉</h1>
+    <p>Before your first day, complete a few steps so everything goes smoothly. We're excited to have you on the team!</p>
+    <div class="hero-cta">
+      <a href="#preparation" class="btn-orange">Get Started →</a>
+      <a href="#datakaryawan" class="btn-ghost">Fill Employee Data</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">Your Pre-Onboarding Steps</div>
+      <div class="hero-step"><div class="hero-step-num">1</div><div class="hero-step-text">Complete the preparation checklist</div></div>
+      <div class="hero-step"><div class="hero-step-num">2</div><div class="hero-step-text">Access Talenta HRIS system</div></div>
+      <div class="hero-step"><div class="hero-step-num">3</div><div class="hero-step-text">Fill in your employee data form</div></div>
+      <div class="hero-step"><div class="hero-step-num">4</div><div class="hero-step-text">Upload your documents</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREPARATION -->
+<section id="preparation" style="background:var(--offwhite);">
+  <div class="container fade-in">
+    <div class="sec-label">Before Day One</div>
+    <h2 class="sec-title">Preparation Checklist ✅</h2>
+    <p class="sec-sub">Make sure everything is ready before your first day at WM Center.</p>
+    <div class="prep-grid">
+      <div class="prep-card"><div class="prep-num">1</div><div class="prep-content"><strong>Prepare Your Documents</strong><span>KTP, diploma, NPWP, photo, and any documents communicated by the HR team.</span></div></div>
+      <div class="prep-card"><div class="prep-num">2</div><div class="prep-content"><strong>Fill in the Employee Data Form</strong><span>Complete your personal info and upload required documents below.</span></div></div>
+      <div class="prep-card"><div class="prep-num">3</div><div class="prep-content"><strong>Access Your Talenta HRIS Account</strong><span>Follow the tutorial link below to set up and activate your Talenta account.</span></div></div>
+      <div class="prep-card"><div class="prep-num">4</div><div class="prep-content"><strong>Check Your Office Location & Schedule</strong><span>Confirm your start time and location with Nanda Putri from the TA team.</span></div></div>
+      <div class="prep-card"><div class="prep-num">5</div><div class="prep-content"><strong>Join Your Division Group Chat</strong><span>Make sure you've been added to the WM Center group chats for your team.</span></div></div>
+      <div class="prep-card"><div class="prep-num">6</div><div class="prep-content"><strong>Show Up with Energy! 🚀</strong><span>The WM Center team is excited to meet you. Relax — everyone here is friendly!</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TALENTA ACCESS -->
+<section id="talenta">
+  <div class="container fade-in">
+    <div class="sec-label">HRIS System</div>
+    <h2 class="sec-title">Access Talenta 💻</h2>
+    <p class="sec-sub">WM Center uses Talenta as our HRIS platform for attendance, payslips, and more.</p>
+    <div class="talenta-card">
+      <div class="talenta-icon">📱</div>
+      <div class="talenta-text">
+        <h3>Talenta HRIS — Setup Guide</h3>
+        <p>Follow the step-by-step tutorial to activate your Talenta account, set up attendance, and explore your employee dashboard before day one.</p>
+        <a href="https://bit.ly/TutorialTalentaWMCenter" target="_blank" class="talenta-btn">
+          Open Talenta Tutorial →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYEE DATA -->
+<section id="datakaryawan" style="background:var(--offwhite);">
+  <div class="container fade-in">
+    <div class="sec-label">Employee Administration</div>
+    <h2 class="sec-title">Fill Your Employee Data 📋</h2>
+    <p class="sec-sub">Please fill in your personal data form before your first day so HR can process your administration.</p>
+
+    <div class="form-blocks">
+      <!-- Block 1: Data Diri -->
+      <div class="form-block">
+        <div class="form-block-icon" style="background:#EEF3FF;">📋</div>
+        <h3>Personal Data Form</h3>
+        <p>Fill in your personal information, employment details, and additional data.</p>
+        <div class="form-block-fields">
+          <div class="form-block-field">Full Name & Nickname</div>
+          <div class="form-block-field">Phone Number & Email</div>
+          <div class="form-block-field">Date of Birth & Address (KTP & Domicile)</div>
+          <div class="form-block-field">Division, Position & Bank Account</div>
+          <div class="form-block-field">NPWP, Shirt Size & Emergency Contact</div>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKfc01UvB-JLBgJCa7Ny2_vETnslDF6ilZKvgiXtOekBJ3XQ/viewform" target="_blank" class="form-block-link link-navy">
+          Fill Personal Data Form →
+        </a>
+      </div>
+
+
+    </div>
+
+    <div class="form-note-box">
+      <strong>💡 Important:</strong> Please complete the form before your first day. The HR team will process your administration once submitted. If you have any questions, contact <strong>Nanda Putri</strong> via WhatsApp.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with ❤️ by the <strong>Talent Acquisition Team · WM Center</strong></p>
+  <p style="margin-top:6px;">© 2026 WM Center · Physiotherapy Clinic</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
